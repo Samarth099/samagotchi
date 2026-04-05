@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Design Pet — weekly design links",
+  title: "Samagotchi — weekly design links",
   description:
-    "A tiny tamagotchi kept alive with Twitter/X or Instagram design post links every week.",
+    "Samagotchi: a tiny pet kept alive with Twitter/X or Instagram design post links every week.",
 };
 
 export default function RootLayout({

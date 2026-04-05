@@ -8,22 +8,12 @@ export type PersistedState = {
   feeds: FeedEntry[];
 };
 
-const STORAGE_KEY = "design-tamagotchi-v1";
+const STORAGE_KEY = "samagotchi-v1";
+const LEGACY_STORAGE_KEY = "design-tamagotchi-v1";
 const MAX_FEEDS = 40;
 
-export function defaultState(): PersistedState {
-  return {
-    createdAt: new Date().toISOString(),
-    lastFedAt: null,
-    feeds: [],
-  };
-}
-
-export function loadState(): PersistedState | null {
-  if (typeof window === "undefined") return null;
+function parsePersisted(raw: string): PersistedState | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
     const parsed = JSON.parse(raw) as PersistedState;
     if (!parsed.createdAt || !Array.isArray(parsed.feeds)) return null;
     return {
@@ -36,6 +26,33 @@ export function loadState(): PersistedState | null {
   }
 }
 
+export function defaultState(): PersistedState {
+  return {
+    createdAt: new Date().toISOString(),
+    lastFedAt: null,
+    feeds: [],
+  };
+}
+
+export function loadState(): PersistedState | null {
+  if (typeof window === "undefined") return null;
+  const primary = localStorage.getItem(STORAGE_KEY);
+  if (primary) {
+    const s = parsePersisted(primary);
+    if (s) return s;
+  }
+  const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+  if (legacy) {
+    const s = parsePersisted(legacy);
+    if (s) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      return s;
+    }
+  }
+  return null;
+}
+
 export function saveState(state: PersistedState): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -44,6 +61,7 @@ export function saveState(state: PersistedState): void {
 export function clearState(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(LEGACY_STORAGE_KEY);
 }
 
 export function isAllowedDesignUrl(raw: string): boolean {

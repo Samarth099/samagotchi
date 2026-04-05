@@ -95,7 +95,7 @@ export default function Home() {
   if (!ready || !state) {
     return (
       <div className="flex min-h-full flex-1 items-center justify-center bg-[#1a1625] font-sans text-zinc-200">
-        <p className="text-sm tracking-wide text-zinc-500">Waking up…</p>
+        <p className="text-sm tracking-wide text-zinc-500">Samagotchi waking up…</p>
       </div>
     );
   }
@@ -105,7 +105,7 @@ export default function Home() {
       <div className="w-full max-w-md">
         <header className="mb-6 text-center">
           <h1 className="text-xl font-semibold tracking-tight text-white">
-            Design Pet
+            Samagotchi
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
             One Twitter/X or Instagram design link per week keeps them alive.
